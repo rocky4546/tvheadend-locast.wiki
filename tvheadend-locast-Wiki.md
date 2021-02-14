@@ -1,5 +1,3 @@
-## tvheadend-locast Wiki
-
 Contents:
 * URLs
 * Configuration
