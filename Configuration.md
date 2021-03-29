@@ -1,1 +1,1 @@
-This contains information on the configuration updates
+Best way to edit the configuration is to go to the apps web-site at http://[ip]:6077/ and click on Settings. Hover over any attribute to see a description.
