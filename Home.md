@@ -1,6 +1,6 @@
 ## tvheadend-locast Wiki
 Contents:
-* [URLs](https://github.com/rocky4546/tvheadend-locast/wiki/tvheadend-locast-URLs)
-* [Configuration](https://github.com/rocky4546/tvheadend-locast/wiki/tvheadend-locast-Configuration)
-* [Installation](https://github.com/rocky4546/tvheadend-locast/wiki/tvheadend-locast-Installation)
+* [URLs](https://github.com/rocky4546/tvheadend-locast/wiki/URLs)
+* [Configuration](https://github.com/rocky4546/tvheadend-locast/wiki/Configuration)
+* [Installation](https://github.com/rocky4546/tvheadend-locast/wiki/Installation)
 * TVHeadend Setup
