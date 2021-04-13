@@ -18,7 +18,7 @@ Once you have tested the installation, it is time to integrate it into tvheadend
 Download the windows installer in the release area.  The installer can run as either a normal user or an administrator.  Installing into the Program Files area and adding a service is only available using administration mode.  The app has been upgraded and no longer requires ffmpeg to run.  As part of the installation, the ffmpeg install can be skipped. Once installed, the service will be installed into the Windows OS, but not running.  Go into Windows Services and find TVHeadend-Locast service to start it.
 
 ## Docker
-_If you have "use_encryption" set, then you will need to reset the encrypted passwords each time you rebuild the docker image._
+_If you have "use_encryption" set, then you may need to reset the encrypted passwords each time you rebuild the docker image._
 
 1. Setup a data folder to hold the config.ini and all temporary files the app needs.  This data file can be at the top level of the install or anywhere on your system.  We will create a volume in docker for that folder to hold dynamic data.
 1. Create the config.ini file in the data folder with the base information
@@ -28,17 +28,15 @@ _If you have "use_encryption" set, then you will need to reset the encrypted pas
 1. Build the docker image with the command, where the tag to use can be 'tvh0.8.0-alpha01'
     * sudo docker build . -f Dockerfile_tvh_crypt.alpine -t [tag to use]
 1. Run cmd 'sudo docker image ls' and confirm the REPOSITORY lists the tag
-1. build a volume to use for the dynamic data folder
-    * sudo docker volume create tvh-data
-    * sudo docker volume ls
-    * sudo docker volume inspect tvh-data
-
-
 1. Launch the Docker container with the following command.  6077:6077 causes the port to be available from other computers.  An example of the location of the data directory is '/usr/local/tvheadend-locast/data'
     * sudo docker run -p 6077:6077 -v [location of data directory on server]:/app/data --rm [tag used earlier]
+1. If you have 'use_encryption' = True, add an additional volume to have the home folder mounted.  If you use sudo, then the root home folder should be mounted.  The command would change to:
+    * sudo docker run -p 6077:6077 -v [location of data directory on server]:/app/data -v/root:/root --rm [tag used earlier]
+    1. If the program exits with 'Config file missing', check the path used with the -v option
+    1. If encryption is used and fails, it is usually associated with the private key not being found.  The error says 'Unable to decrypt password'
+    1. If the password fails, an entry in the config.ini file 'login_invalid' will appear.  To retry, remove this line.
 1. Check that the process is running
     * sudo docker ps
-1. 
 
 ### Other Useful Docker commands
 1. docker ps                           (list of running containers)
