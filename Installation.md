@@ -18,7 +18,7 @@ Once you have tested the installation, it is time to integrate it into tvheadend
 Download the windows installer in the release area.  The installer can run as either a normal user or an administrator.  Installing into the Program Files area and adding a service is only available using administration mode.  The app has been upgraded and no longer requires ffmpeg to run.  As part of the installation, the ffmpeg install can be skipped. Once installed, the service will be installed into the Windows OS, but not running.  Go into Windows Services and find TVHeadend-Locast service to start it.
 
 ## Docker
-_If you have "use_encryption" set, then you may need to reset the encrypted passwords each time you rebuild the docker image._
+_If you use "use_encryption", then you may need to reset the encrypted passwords each time you rebuild the docker image.  See below for alternative solutions._
 
 1. Setup a data folder to hold the config.ini and all temporary files the app needs.  This data file can be at the top level of the install or anywhere on your system.  We will create a volume in docker for that folder to hold dynamic data.
 1. Create the config.ini file in the data folder with the base information
