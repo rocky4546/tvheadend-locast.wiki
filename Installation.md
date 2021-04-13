@@ -29,8 +29,13 @@ _If you have "use_encryption" set, then you will need to reset the encrypted pas
     * sudo docker build . -f Dockerfile_tvh_crypt.alpine -t [tag to use]
 1. Launch the Docker container with the following command.  6077:6077 causes the port to be available from other computers.  An example of the location of the data directory is '/usr/local/tvheadend-locast/data'
     * sudo docker run -p 6077:6077 -v [location of data directory on server]:/app/data --rm [tag used earlier]
-
-
-
-
+### Other Useful Docker commands
+1. docker ps                    (list of running containers)
+1. docker exec [tag] bash       (shell into a running container)
+1. docker restart|stop [tag]    (stop and start a running container)
+1. docker image ls              (list of available images to run)
+1. docker image rm [tag or id]  (remove an image from local storage)
+1. docker network ls            (list of network connections)
+1. docker container ls          (list of running containers.  Same as docker ps)
+1. docker volumes ls            (list of volumes)
 
