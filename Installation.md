@@ -21,10 +21,13 @@ Download the windows installer in the release area.  The installer can run as ei
 _If you use "use_encryption", then you may need to reset the encrypted passwords each time you rebuild the docker image.  See below for alternative solutions._
 
 1. Setup a data folder to hold the config.ini and all temporary files the app needs.  This data file can be at the top level of the install or anywhere on your system.  We will create a volume in docker for that folder to hold dynamic data.
-1. Create the config.ini file in the data folder with the base information
-    > [main]<br>
-    >     locast_username = [your locast username (email)]<br>
-    >     locast_password = [your locast password]
+1. Create the config.ini file in the data folder with the base information. Either use the lib/tvheadend/config_example.ini file or use the minimum values below.
+<pre>    [locast]
+    locast_username = [your locast username (email)]
+    locast_password = [your locast password]
+
+    [locast_default]
+    label = Locast Default</pre>
 1. Build the docker image with the command, where the tag to use can be 'tvh0.8.0-alpha01'
     * sudo docker build . -f Dockerfile_tvh_crypt.alpine -t [tag to use]
 1. Run cmd 'sudo docker image ls' and confirm the REPOSITORY lists the tag
