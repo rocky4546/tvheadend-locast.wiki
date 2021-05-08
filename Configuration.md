@@ -4,8 +4,8 @@ Best way to edit the configuration is to go to the apps web-site at http://[ip]:
 Initial setup would contain at least one plugin configuration.  For Locast, the minimum configuration in the config.ini file is
 <pre>
    [locast]
-   login-username = <username>
-   login-password = <password>
+   login-username = myusername
+   login-password = mypassword
 
    [locast_default]
    label = Locast Default
