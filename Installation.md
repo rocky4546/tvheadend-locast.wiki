@@ -4,7 +4,7 @@ NOTE: You do not have to have a subscription, but need to be in an area locast p
 
 1. Grab the source zip file for the release at   https://github.com/rocky4546/tvheadend-locast/releases
 1. Unzip it in a folder of your choosing
-1. Take the config_example.ini at the location ./lib/tvheadend/ and place it in the top level folder renamed to config.ini
+1. Take the config_example.ini at the location ./lib/tvheadend/ and place it in the top level folder renamed to config.ini (Note, the config file can be located either at the top level or in the data folder to keep data in one place.)
 1. Edit the config.ini and and update the username and password lines with the login you created at locast.org.
 1. Before creating a service, try starting the app from the command line.  It should run as a normal user.  Type "python3 tvh_main.py" from the top level folder.
 1. Start a browser on your network and hit the URL http://[IP]:6077/  That should bring up the website for the app.  
